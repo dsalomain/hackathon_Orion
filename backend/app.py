@@ -1,3 +1,4 @@
+from blynk_client import update_blynk, PRIORITY_MAP
 
 import json
 import math
@@ -267,6 +268,11 @@ def create_mission():
 
         save_database(database)
 
+    update_blynk({
+        "V3": PRIORITY_MAP.get(payload["priority"], 1),
+        "V6": payload.get("gain_percent", 0),
+    })
+
     return jsonify({
         "message": "Mission enregistrée avec succès.",
         "mission": data
@@ -490,6 +496,21 @@ def robot_events():
                 mission_payload["status"] = "COMPLETED"
 
         save_database(database)
+
+    if event_type == "mission_received":
+        update_blynk({
+            "V4": payload.get("status", "ACCEPTED"),
+        })
+    elif event_type == "robot_position":
+        update_blynk({
+            "V4": payload.get("state", "IDLE"),
+            "V5": payload.get("progress_percent", 0),
+        })
+    elif event_type == "collection_done":
+        update_blynk({
+            "V4": "COLLECTED",
+            "V5": 100,
+        })
 
     return jsonify({
         "message": "Événement du robot enregistré.",
