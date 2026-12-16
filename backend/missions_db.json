@@ -1,0 +1,35 @@
+{
+    "missions": [
+        {
+            "type": "mission_created",
+            "timestamp": "2026-12-16T08:30:00Z",
+            "source": "colab",
+            "payload": {
+                "mission_id": "MISSION_001",
+                "robot_id": "ROBOT_01",
+                "priority": "HIGH",
+                "stops": [
+                    "BAC_01",
+                    "BAC_03",
+                    "BAC_05"
+                ],
+                "route_distance_km": 2.4,
+                "naive_distance_km": 3.6,
+                "gain_percent": 33.3,
+                "status": "ACCEPTED"
+            }
+        }
+    ],
+    "robot_events": [
+        {
+            "type": "mission_received",
+            "timestamp": "2026-12-16T08:35:00Z",
+            "source": "robot",
+            "payload": {
+                "mission_id": "MISSION_001",
+                "robot_id": "ROBOT_01",
+                "status": "ACCEPTED"
+            }
+        }
+    ]
+}
