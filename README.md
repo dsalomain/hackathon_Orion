@@ -14,18 +14,33 @@ données de bacs → algorithme Python (priorisation + tournée optimisée) → 
 
 ## Démarrage rapide
 
+Un `Makefile` à la racine automatise les commandes. Tapez `make help` pour voir la liste.
+
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install flask requests networkx
+# 1) Crée .venv si besoin et installe backend/requirements.txt
+make install
 
-# 1) Tests algo
-cd algo && python3 test_optimizer.py
+# 2) Active le venv dans le terminal courant (optionnel pour make)
+source ./activate.sh
 
-# 2) Tests backend (fichiers temporaires)
-cd ../backend && python3 test_backend.py
+# 3) Tests algo + backend + bout en bout local
+make test
 
-# 3) Test de bout en bout local (algo → backend → robot simulé)
-cd .. && python3 test_e2e.py
+# Tests séparés
+make test-algo        # algorithme (optimiseur)
+make test-backend     # backend Flask (fichiers temporaires)
+make test-e2e         # algo → backend → robot simulé
+make test-notebook    # toutes les cellules du notebook Colab
+```
+
+Sans `make`, équivalent manuel :
+
+```bash
+source ./activate.sh
+pip install -r backend/requirements.txt
+(cd algo && python3 test_optimizer.py)
+(cd backend && python3 test_backend.py)
+python3 test_e2e.py
 ```
 
 ## Lancer le backend en conditions réelles
@@ -33,29 +48,28 @@ cd .. && python3 test_e2e.py
 `backend/.env` (créé avec le jeton Blynk du projet) est chargé automatiquement au démarrage.
 Les variables d'environnement déjà définies restent prioritaires.
 
-Script de démarrage (vérifie le port 5000, `/health` et le tunnel ngrok) :
-
 ```bash
-python3 start_backend.py
+make run       # lance le backend sur le port 5000 → http://localhost:5000
+make debug     # lance Flask en mode débogage (rechargement auto) sur 127.0.0.1:5000
+make start     # démarre le backend sur 5000, vérifie /health et le tunnel ngrok
+make ngrok     # ouvre le tunnel ngrok vers le port 5000 (dans un second terminal)
 ```
 
-Ou manuellement :
-
-```bash
-cd backend
-PORT=5000 python3 app.py        # → http://localhost:5000
-ngrok http 5000                 # dans un second terminal, partager l'URL
-```
+Pour utiliser un autre port : `make run PORT=5001`.
 
 Envoyer une mission depuis l'algorithme :
 
 ```bash
+make mission URL=https://xxxx.ngrok-free.app
+# ou sans make :
 python3 algo/run_mission.py --url https://xxxx.ngrok-free.app
 ```
 
 Générer une mission directement depuis le backend (données courantes) :
 
 ```bash
+make mission-generate
+# ou sans make :
 curl -X POST http://localhost:5000/missions/generate \
   -H "Content-Type: application/json" -d '{"robot_id":"ROBOT_01","max_stops":5}'
 ```
@@ -111,7 +125,7 @@ Le jeton Blynk du device est déjà dans `backend/.env`. Il faut créer les 4 da
 
 ### Étape 2 — Vérifier que les valeurs arrivent
 
-Le backend doit tourner sur le port 5000 (`python3 start_backend.py`).
+Le backend doit tourner sur le port 5000 (`make start` ou `make run`).
 
 1. Envoyer une mission pour publier `V3` (priorité) et `V6` (gain) :
 
