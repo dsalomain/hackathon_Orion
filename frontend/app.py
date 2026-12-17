@@ -36,6 +36,8 @@ def api_get(base: str, path: str) -> tuple[Any, str | None]:
     try:
         resp = requests.get(f"{base}{path}", timeout=5)
         resp.raise_for_status()
+        if resp.status_code == 204 or not resp.content:
+            return None, None
         return resp.json(), None
     except requests.RequestException as exc:
         return None, str(exc)
@@ -91,6 +93,20 @@ if bins_err:
         "Démarrez-le avec `make run` ou `make start`."
     )
     st.stop()
+
+health, _ = api_get(backend_url, "/health")
+if isinstance(health, dict):
+    st.sidebar.success(f"Backend connecté — v{health.get('version', '?')}")
+    st.sidebar.caption(
+        f"Blynk : {'configuré' if health.get('blynk_configured') else 'non configuré'} · "
+        f"{health.get('missions', 0)} mission(s) stockée(s)"
+    )
+service_info, _ = api_get(backend_url, "/")
+with st.sidebar.expander("Informations du service (GET /)"):
+    if isinstance(service_info, dict):
+        st.json(service_info)
+    else:
+        st.caption("Indisponible.")
 
 bins = bins_resp.get("bins", []) if isinstance(bins_resp, dict) else []
 missions = missions_resp if isinstance(missions_resp, list) else []
@@ -222,6 +238,67 @@ with tab_missions:
             )
             st.rerun()
 
+    st.subheader("Envoyer une mission JSON (POST /missions)")
+    st.caption("Pour une mission calculée par l'algorithme ou le notebook Colab.")
+    default_envelope = json.dumps(
+        {
+            "type": "mission_created",
+            "timestamp": "2026-01-01T00:00:00Z",
+            "source": "interface",
+            "payload": {
+                "mission_id": "MISSION_UI_001",
+                "robot_id": "ROBOT_01",
+                "priority": "MEDIUM",
+                "stops": ["BAC_01", "BAC_02"],
+                "gain_percent": 0,
+                "status": "PENDING",
+            },
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+    with st.expander("Coller une enveloppe JSON"):
+        raw_envelope = st.text_area("Enveloppe JSON", default_envelope, height=220, key="mission_envelope")
+        if st.button("Envoyer la mission", key="send_raw_mission"):
+            try:
+                parsed = json.loads(raw_envelope)
+            except json.JSONDecodeError as exc:
+                st.error(f"JSON invalide : {exc}")
+            else:
+                result, err = api_post(backend_url, "/missions", parsed)
+                if err:
+                    st.error(err)
+                else:
+                    st.success(f"Réponse : {result}")
+                    st.rerun()
+
+    c_lookup, c_next = st.columns(2)
+    with c_lookup:
+        st.subheader("Chercher une mission (GET /missions/<id>)")
+        lookup_id = st.text_input("Identifiant de mission", key="lookup_mission_id")
+        if st.button("Chercher", key="lookup_mission_btn") and lookup_id.strip():
+            found, err = api_get(backend_url, f"/missions/{lookup_id.strip()}")
+            if err:
+                st.warning(f"Introuvable ou erreur : {err}")
+            else:
+                st.json(found)
+    with c_next:
+        st.subheader("Prochaine mission du robot (GET /missions/next)")
+        robot_choices = sorted({m.get("robot_id", "ROBOT_01") for m in missions} | {"ROBOT_01"})
+        next_robot = st.selectbox("Robot", robot_choices, key="next_robot")
+        if st.button("Récupérer la mission", key="next_mission_btn"):
+            try:
+                resp = requests.get(f"{backend_url}/missions/next", params={"robot_id": next_robot}, timeout=5)
+                resp.raise_for_status()
+                if resp.status_code == 204 or not resp.content:
+                    st.info(f"Aucune mission PENDING pour {next_robot}.")
+                else:
+                    mission = resp.json()
+                    st.success(f"Mission {mission.get('mission_id')} envoyée (statut SENT).")
+                    st.json(mission)
+            except requests.RequestException as exc:
+                st.error(str(exc))
+
     st.subheader("Liste des missions")
     if not missions:
         st.info("Aucune mission. Cliquez sur « Calculer et envoyer ».")
@@ -302,14 +379,84 @@ with tab_route:
 with tab_robot:
     left, right = st.columns(2)
     with left:
-        st.subheader("État du robot")
-        if robot_state:
-            st.json(robot_state)
+        st.subheader("État du robot (GET /robot/state)")
+        robot_choices = sorted({m.get("robot_id", "ROBOT_01") for m in missions} | {"ROBOT_01"})
+        state_robot = st.selectbox("Robot", robot_choices, key="state_robot")
+        state_resp, _ = api_get(backend_url, f"/robot/state?robot_id={state_robot}")
+        if isinstance(state_resp, dict) and state_resp:
+            st.json(state_resp)
         else:
             st.info("Aucun état robot reçu. Le robot n'a pas encore parlé au backend.")
+
+        st.subheader("Simuler un événement robot (POST /robot/status)")
+        with st.form("robot_status_form"):
+            r_robot = st.text_input("Robot", "ROBOT_01")
+            r_type = st.selectbox(
+                "Type", ["robot_position", "mission_received", "collection_done"], key="r_type"
+            )
+            mission_ids = [""] + [m.get("mission_id", "") for m in missions]
+            r_mission = st.selectbox("Mission", mission_ids, key="r_mission")
+            r_state = st.selectbox(
+                "État", ["", "MOVING", "OBSTACLE", "ACCEPTED", "DONE"], key="r_state"
+            )
+            r_progress = st.number_input("Progression (%)", 0, 100, 0, step=5, key="r_progress")
+            bin_ids = [""] + [b.get("bin_id", "") for b in bins]
+            r_bin = st.selectbox("Bac (pour collection_done)", bin_ids, key="r_bin")
+            sent_status = st.form_submit_button("Envoyer l'état")
+        if sent_status:
+            payload: dict[str, Any] = {"robot_id": r_robot}
+            if r_mission:
+                payload["mission_id"] = r_mission
+            if r_state:
+                payload["state"] = r_state
+            if r_progress:
+                payload["progress_percent"] = int(r_progress)
+            if r_bin and r_type == "collection_done":
+                payload["bin_id"] = r_bin
+            envelope = {"type": r_type, "source": "interface", "payload": payload}
+            _, err = api_post(backend_url, "/robot/status", envelope)
+            if err:
+                st.error(err)
+            else:
+                st.success("État robot enregistré.")
+                st.rerun()
+
     with right:
-        st.subheader("Événements sécurité")
+        st.subheader("Événements sécurité (GET /security/status)")
         if security_events:
             st.dataframe(pd.DataFrame(security_events), width="stretch", hide_index=True)
         else:
             st.info("Aucun événement sécurité.")
+
+        st.subheader("Ajouter un événement sécurité (POST /security/status)")
+        with st.form("security_form"):
+            s_type = st.text_input("Type", "security_status")
+            s_source = st.text_input("Source", "interface")
+            s_zone = st.text_input("Zone", "Analakely")
+            s_message = st.text_input("Message", "Incident signalé")
+            s_level = st.selectbox("Niveau", ["LOW", "MEDIUM", "HIGH"], index=1)
+            sent_security = st.form_submit_button("Enregistrer l'événement")
+        if sent_security:
+            envelope = {
+                "type": s_type,
+                "source": s_source,
+                "payload": {
+                    "zone": s_zone,
+                    "message": s_message,
+                    "level": s_level,
+                },
+            }
+            _, err = api_post(backend_url, "/security/status", envelope)
+            if err:
+                st.error(err)
+            else:
+                st.success("Événement sécurité enregistré.")
+                st.rerun()
+
+    st.subheader("Données brutes du backend (GET /state)")
+    with st.expander("Afficher tout l'état (missions, robot, sécurité)"):
+        full_state, err = api_get(backend_url, "/state")
+        if err:
+            st.error(err)
+        elif full_state is not None:
+            st.json(full_state)
