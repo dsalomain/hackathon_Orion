@@ -1,35 +1,607 @@
 {
-    "missions": [
+  "missions": [
+    {
+      "mission_id": "MISSION_20261216_193316",
+      "robot_id": "ROBOT_01",
+      "priority": "HIGH",
+      "stops": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_05",
+        "BAC_07",
+        "BAC_08"
+      ],
+      "stops_detail": [
         {
-            "type": "mission_created",
-            "timestamp": "2026-12-16T08:30:00Z",
-            "source": "colab",
-            "payload": {
-                "mission_id": "MISSION_001",
-                "robot_id": "ROBOT_01",
-                "priority": "HIGH",
-                "stops": [
-                    "BAC_01",
-                    "BAC_03",
-                    "BAC_05"
-                ],
-                "route_distance_km": 2.4,
-                "naive_distance_km": 3.6,
-                "gain_percent": 33.3,
-                "status": "ACCEPTED"
-            }
-        }
-    ],
-    "robot_events": [
+          "bin_id": "BAC_01",
+          "fill_level": 95.0,
+          "hours_since_collect": 12.0,
+          "location": "Analakely",
+          "score": 70.1
+        },
         {
-            "type": "mission_received",
-            "timestamp": "2026-12-16T08:35:00Z",
-            "source": "robot",
-            "payload": {
-                "mission_id": "MISSION_001",
-                "robot_id": "ROBOT_01",
-                "status": "ACCEPTED"
-            }
+          "bin_id": "BAC_03",
+          "fill_level": 88.0,
+          "hours_since_collect": 10.0,
+          "location": "Behoririka",
+          "score": 64.6
+        },
+        {
+          "bin_id": "BAC_05",
+          "fill_level": 92.0,
+          "hours_since_collect": 14.0,
+          "location": "Isotry",
+          "score": 68.6
+        },
+        {
+          "bin_id": "BAC_07",
+          "fill_level": 78.0,
+          "hours_since_collect": 8.0,
+          "location": "Manakambahiny",
+          "score": 57.0
+        },
+        {
+          "bin_id": "BAC_08",
+          "fill_level": 60.0,
+          "hours_since_collect": 5.0,
+          "location": "Ambatonakanga",
+          "score": 43.5
         }
-    ]
+      ],
+      "route_distance_km": 3.1,
+      "naive_distance_km": 3.4,
+      "gain_percent": 8.8,
+      "status": "DONE",
+      "received_at": "2026-12-16T19:33:17Z",
+      "collected": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_05",
+        "BAC_07",
+        "BAC_08"
+      ]
+    },
+    {
+      "mission_id": "MISSION_20261216_193317",
+      "robot_id": "ROBOT_01",
+      "priority": "HIGH",
+      "stops": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_05",
+        "BAC_07",
+        "BAC_08"
+      ],
+      "stops_detail": [
+        {
+          "bin_id": "BAC_01",
+          "fill_level": 95.0,
+          "hours_since_collect": 12.0,
+          "location": "Analakely",
+          "score": 70.1
+        },
+        {
+          "bin_id": "BAC_03",
+          "fill_level": 88.0,
+          "hours_since_collect": 10.0,
+          "location": "Behoririka",
+          "score": 64.6
+        },
+        {
+          "bin_id": "BAC_05",
+          "fill_level": 92.0,
+          "hours_since_collect": 14.0,
+          "location": "Isotry",
+          "score": 68.6
+        },
+        {
+          "bin_id": "BAC_07",
+          "fill_level": 78.0,
+          "hours_since_collect": 8.0,
+          "location": "Manakambahiny",
+          "score": 57.0
+        },
+        {
+          "bin_id": "BAC_08",
+          "fill_level": 60.0,
+          "hours_since_collect": 5.0,
+          "location": "Ambatonakanga",
+          "score": 43.5
+        }
+      ],
+      "route_distance_km": 3.1,
+      "naive_distance_km": 3.4,
+      "gain_percent": 8.8,
+      "status": "DONE",
+      "received_at": "2026-12-16T19:33:17Z",
+      "collected": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_05",
+        "BAC_07",
+        "BAC_08"
+      ]
+    },
+    {
+      "mission_id": "MISSION_20261216_193448",
+      "robot_id": "ROBOT_01",
+      "priority": "LOW",
+      "stops": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_06",
+        "BAC_04",
+        "BAC_02"
+      ],
+      "stops_detail": [
+        {
+          "bin_id": "BAC_01",
+          "fill_level": 0.0,
+          "hours_since_collect": 0.0,
+          "location": "Analakely",
+          "score": 0.0
+        },
+        {
+          "bin_id": "BAC_03",
+          "fill_level": 0.0,
+          "hours_since_collect": 0.0,
+          "location": "Behoririka",
+          "score": 0.0
+        },
+        {
+          "bin_id": "BAC_06",
+          "fill_level": 20.0,
+          "hours_since_collect": 3.0,
+          "location": "Anosibe",
+          "score": 14.9
+        },
+        {
+          "bin_id": "BAC_04",
+          "fill_level": 30.0,
+          "hours_since_collect": 4.0,
+          "location": "Ambohipo",
+          "score": 22.2
+        },
+        {
+          "bin_id": "BAC_02",
+          "fill_level": 45.0,
+          "hours_since_collect": 6.0,
+          "location": "Tsaralalàna",
+          "score": 33.3
+        }
+      ],
+      "route_distance_km": 3.7,
+      "naive_distance_km": 4.6,
+      "gain_percent": 19.6,
+      "status": "DONE",
+      "received_at": "2026-12-16T19:35:07Z",
+      "collected": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_06",
+        "BAC_04",
+        "BAC_02"
+      ]
+    },
+    {
+      "mission_id": "MISSION_20261216_203109",
+      "robot_id": "ROBOT_01",
+      "priority": "HIGH",
+      "stops": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_05",
+        "BAC_07",
+        "BAC_08"
+      ],
+      "stops_detail": [
+        {
+          "bin_id": "BAC_01",
+          "fill_level": 95.0,
+          "hours_since_collect": 12.0,
+          "location": "Analakely",
+          "score": 70.1
+        },
+        {
+          "bin_id": "BAC_03",
+          "fill_level": 88.0,
+          "hours_since_collect": 10.0,
+          "location": "Behoririka",
+          "score": 64.6
+        },
+        {
+          "bin_id": "BAC_05",
+          "fill_level": 92.0,
+          "hours_since_collect": 14.0,
+          "location": "Isotry",
+          "score": 68.6
+        },
+        {
+          "bin_id": "BAC_07",
+          "fill_level": 78.0,
+          "hours_since_collect": 8.0,
+          "location": "Manakambahiny",
+          "score": 57.0
+        },
+        {
+          "bin_id": "BAC_08",
+          "fill_level": 60.0,
+          "hours_since_collect": 5.0,
+          "location": "Ambatonakanga",
+          "score": 43.5
+        }
+      ],
+      "route_distance_km": 3.1,
+      "naive_distance_km": 3.4,
+      "gain_percent": 8.8,
+      "status": "DONE",
+      "received_at": "2026-12-16T20:31:09Z",
+      "collected": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_05",
+        "BAC_07",
+        "BAC_08"
+      ]
+    },
+    {
+      "mission_id": "MISSION_20261216_205745",
+      "robot_id": "ROBOT_01",
+      "priority": "HIGH",
+      "stops": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_05",
+        "BAC_07",
+        "BAC_08"
+      ],
+      "stops_detail": [
+        {
+          "bin_id": "BAC_01",
+          "fill_level": 95.0,
+          "hours_since_collect": 12.0,
+          "location": "Analakely",
+          "score": 70.1
+        },
+        {
+          "bin_id": "BAC_03",
+          "fill_level": 88.0,
+          "hours_since_collect": 10.0,
+          "location": "Behoririka",
+          "score": 64.6
+        },
+        {
+          "bin_id": "BAC_05",
+          "fill_level": 92.0,
+          "hours_since_collect": 14.0,
+          "location": "Isotry",
+          "score": 68.6
+        },
+        {
+          "bin_id": "BAC_07",
+          "fill_level": 78.0,
+          "hours_since_collect": 8.0,
+          "location": "Manakambahiny",
+          "score": 57.0
+        },
+        {
+          "bin_id": "BAC_08",
+          "fill_level": 60.0,
+          "hours_since_collect": 5.0,
+          "location": "Ambatonakanga",
+          "score": 43.5
+        }
+      ],
+      "route_distance_km": 3.1,
+      "naive_distance_km": 3.4,
+      "gain_percent": 8.8,
+      "status": "DONE",
+      "received_at": "2026-12-16T20:57:50Z",
+      "collected": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_05",
+        "BAC_07",
+        "BAC_08"
+      ]
+    },
+    {
+      "mission_id": "MISSION_20261216_205751",
+      "robot_id": "ROBOT_01",
+      "priority": "HIGH",
+      "stops": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_05",
+        "BAC_07",
+        "BAC_08"
+      ],
+      "stops_detail": [
+        {
+          "bin_id": "BAC_01",
+          "fill_level": 95.0,
+          "hours_since_collect": 12.0,
+          "location": "Analakely",
+          "score": 70.1
+        },
+        {
+          "bin_id": "BAC_03",
+          "fill_level": 88.0,
+          "hours_since_collect": 10.0,
+          "location": "Behoririka",
+          "score": 64.6
+        },
+        {
+          "bin_id": "BAC_05",
+          "fill_level": 92.0,
+          "hours_since_collect": 14.0,
+          "location": "Isotry",
+          "score": 68.6
+        },
+        {
+          "bin_id": "BAC_07",
+          "fill_level": 78.0,
+          "hours_since_collect": 8.0,
+          "location": "Manakambahiny",
+          "score": 57.0
+        },
+        {
+          "bin_id": "BAC_08",
+          "fill_level": 60.0,
+          "hours_since_collect": 5.0,
+          "location": "Ambatonakanga",
+          "score": 43.5
+        }
+      ],
+      "route_distance_km": 3.1,
+      "naive_distance_km": 3.4,
+      "gain_percent": 8.8,
+      "status": "DONE",
+      "received_at": "2026-12-16T20:57:51Z",
+      "collected": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_05",
+        "BAC_07",
+        "BAC_08"
+      ]
+    },
+    {
+      "mission_id": "MISSION_20261216_220148",
+      "robot_id": "ROBOT_01",
+      "priority": "LOW",
+      "stops": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_06",
+        "BAC_04",
+        "BAC_02"
+      ],
+      "stops_detail": [
+        {
+          "bin_id": "BAC_01",
+          "fill_level": 0.0,
+          "hours_since_collect": 0.0,
+          "location": "Analakely",
+          "score": 0.0
+        },
+        {
+          "bin_id": "BAC_03",
+          "fill_level": 0.0,
+          "hours_since_collect": 0.0,
+          "location": "Behoririka",
+          "score": 0.0
+        },
+        {
+          "bin_id": "BAC_06",
+          "fill_level": 20.0,
+          "hours_since_collect": 3.0,
+          "location": "Anosibe",
+          "score": 14.9
+        },
+        {
+          "bin_id": "BAC_04",
+          "fill_level": 30.0,
+          "hours_since_collect": 4.0,
+          "location": "Ambohipo",
+          "score": 22.2
+        },
+        {
+          "bin_id": "BAC_02",
+          "fill_level": 45.0,
+          "hours_since_collect": 6.0,
+          "location": "Tsaralalàna",
+          "score": 33.3
+        }
+      ],
+      "route_distance_km": 3.7,
+      "naive_distance_km": 4.6,
+      "gain_percent": 19.6,
+      "status": "DONE",
+      "received_at": "2026-12-16T22:03:01Z",
+      "collected": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_06",
+        "BAC_04",
+        "BAC_02"
+      ]
+    },
+    {
+      "mission_id": "MISSION_20261216_220308",
+      "robot_id": "ROBOT_01",
+      "priority": "LOW",
+      "stops": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_06",
+        "BAC_04",
+        "BAC_02"
+      ],
+      "stops_detail": [
+        {
+          "bin_id": "BAC_01",
+          "fill_level": 0.0,
+          "hours_since_collect": 0.0,
+          "location": "Analakely",
+          "score": 0.0
+        },
+        {
+          "bin_id": "BAC_03",
+          "fill_level": 0.0,
+          "hours_since_collect": 0.0,
+          "location": "Behoririka",
+          "score": 0.0
+        },
+        {
+          "bin_id": "BAC_06",
+          "fill_level": 20.0,
+          "hours_since_collect": 3.0,
+          "location": "Anosibe",
+          "score": 14.9
+        },
+        {
+          "bin_id": "BAC_04",
+          "fill_level": 30.0,
+          "hours_since_collect": 4.0,
+          "location": "Ambohipo",
+          "score": 22.2
+        },
+        {
+          "bin_id": "BAC_02",
+          "fill_level": 45.0,
+          "hours_since_collect": 6.0,
+          "location": "Tsaralalàna",
+          "score": 33.3
+        }
+      ],
+      "route_distance_km": 3.7,
+      "naive_distance_km": 4.6,
+      "gain_percent": 19.6,
+      "status": "PENDING",
+      "received_at": "2026-12-16T22:03:08Z"
+    },
+    {
+      "mission_id": "MISSION_20261217_033030",
+      "robot_id": "ROBOT_01",
+      "priority": "LOW",
+      "stops": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_06",
+        "BAC_04",
+        "BAC_02"
+      ],
+      "stops_detail": [
+        {
+          "bin_id": "BAC_01",
+          "fill_level": 0.0,
+          "hours_since_collect": 0.0,
+          "location": "Analakely",
+          "score": 0.0
+        },
+        {
+          "bin_id": "BAC_03",
+          "fill_level": 0.0,
+          "hours_since_collect": 0.0,
+          "location": "Behoririka",
+          "score": 0.0
+        },
+        {
+          "bin_id": "BAC_06",
+          "fill_level": 20.0,
+          "hours_since_collect": 3.0,
+          "location": "Anosibe",
+          "score": 14.9
+        },
+        {
+          "bin_id": "BAC_04",
+          "fill_level": 30.0,
+          "hours_since_collect": 4.0,
+          "location": "Ambohipo",
+          "score": 22.2
+        },
+        {
+          "bin_id": "BAC_02",
+          "fill_level": 45.0,
+          "hours_since_collect": 6.0,
+          "location": "Tsaralalàna",
+          "score": 33.3
+        }
+      ],
+      "route_distance_km": 3.7,
+      "naive_distance_km": 4.6,
+      "gain_percent": 19.6,
+      "status": "PENDING",
+      "received_at": "2026-12-17T05:10:45Z"
+    },
+    {
+      "mission_id": "MISSION_20261217_051050",
+      "robot_id": "ROBOT_01",
+      "priority": "LOW",
+      "stops": [
+        "BAC_01",
+        "BAC_03",
+        "BAC_06",
+        "BAC_04",
+        "BAC_02"
+      ],
+      "stops_detail": [
+        {
+          "bin_id": "BAC_01",
+          "fill_level": 0.0,
+          "hours_since_collect": 0.0,
+          "location": "Analakely",
+          "score": 0.0
+        },
+        {
+          "bin_id": "BAC_03",
+          "fill_level": 0.0,
+          "hours_since_collect": 0.0,
+          "location": "Behoririka",
+          "score": 0.0
+        },
+        {
+          "bin_id": "BAC_06",
+          "fill_level": 20.0,
+          "hours_since_collect": 3.0,
+          "location": "Anosibe",
+          "score": 14.9
+        },
+        {
+          "bin_id": "BAC_04",
+          "fill_level": 30.0,
+          "hours_since_collect": 4.0,
+          "location": "Ambohipo",
+          "score": 22.2
+        },
+        {
+          "bin_id": "BAC_02",
+          "fill_level": 45.0,
+          "hours_since_collect": 6.0,
+          "location": "Tsaralalàna",
+          "score": 33.3
+        }
+      ],
+      "route_distance_km": 3.7,
+      "naive_distance_km": 4.6,
+      "gain_percent": 19.6,
+      "status": "PENDING",
+      "received_at": "2026-12-17T05:10:50Z"
+    }
+  ],
+  "robot_state": {
+    "ROBOT_01": {
+      "mission_id": "MISSION_20261216_220148",
+      "robot_id": "ROBOT_01",
+      "status": "ACCEPTED",
+      "state": "DONE",
+      "last_update": "2026-12-17T05:11:19Z",
+      "current_target": "BAC_02",
+      "progress_percent": 100,
+      "bin_id": "BAC_02",
+      "fill_level_after": 0
+    }
+  },
+  "security_events": []
 }

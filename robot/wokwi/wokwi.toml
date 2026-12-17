@@ -1,0 +1,7 @@
+# Configuration Wokwi VS Code (simulation locale avec arduino-cli).
+# Sur wokwi.com, ce fichier n'est pas necessaire : copier sketch.ino,
+# diagram.json et libraries.txt dans le projet.
+[wokwi]
+version = 1
+firmware = "build/esp32.esp32.esp32/robot_wokwi.ino.bin"
+elf = "build/esp32.esp32.esp32/robot_wokwi.ino.elf"

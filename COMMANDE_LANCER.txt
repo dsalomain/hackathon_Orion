@@ -1,0 +1,34 @@
+// COMMANDES DE LANCEMENT — Tanà Propre & Sûre
+
+# 1) Installation
+python3 -m venv .venv
+source .venv/bin/activate
+pip install flask requests networkx
+
+# 2) Tests algo (aucun serveur requis)
+cd algo && python3 test_optimizer.py
+
+# 3) Tests backend (Flask test client, fichiers temporaires)
+cd ../backend && python3 test_backend.py
+
+# 4) E2E local (algo -> backend -> robot simulé, en mémoire)
+cd .. && python3 test_e2e.py
+
+# 5) Démarrage réel (backend/.env est chargé automatiquement, jeton Blynk inclus)
+# Depuis la racine : lance le backend sur 5000, vérifie /health et le tunnel ngrok
+python3 start_backend.py
+# Ou manuellement :
+cd backend
+PORT=5000 python3 app.py        # -> http://localhost:5000
+# Dans un autre terminal :
+ngrok http 5000                 # -> partager l'URL à l'équipe
+# Puis renseigner cette URL dans BACKEND_URL de robot/wokwi/sketch.ino
+
+# 6) Envoyer une mission depuis l'algo
+python3 algo/run_mission.py --url https://xxxx.ngrok-free.app
+
+# 7) Générer une mission côté backend
+curl -X POST http://localhost:5000/missions/generate -H "Content-Type: application/json" -d '{"robot_id":"ROBOT_01"}'
+
+# 8) Simuler un bac qui atteint 95 %
+curl -X PATCH http://localhost:5000/bins/BAC_01 -H "Content-Type: application/json" -d '{"fill_level":95,"hours_since_collect":12}'

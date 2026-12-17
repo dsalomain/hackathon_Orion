@@ -1,0 +1,52 @@
+{
+  "bins": [
+    {
+      "bin_id": "BAC_01",
+      "fill_level": 0,
+      "hours_since_collect": 0,
+      "location": "Analakely"
+    },
+    {
+      "bin_id": "BAC_02",
+      "fill_level": 0,
+      "hours_since_collect": 0,
+      "location": "Tsaralalàna"
+    },
+    {
+      "bin_id": "BAC_03",
+      "fill_level": 0,
+      "hours_since_collect": 0,
+      "location": "Behoririka"
+    },
+    {
+      "bin_id": "BAC_04",
+      "fill_level": 0,
+      "hours_since_collect": 0,
+      "location": "Ambohipo"
+    },
+    {
+      "bin_id": "BAC_05",
+      "fill_level": 0,
+      "hours_since_collect": 0,
+      "location": "Isotry"
+    },
+    {
+      "bin_id": "BAC_06",
+      "fill_level": 0,
+      "hours_since_collect": 0,
+      "location": "Anosibe"
+    },
+    {
+      "bin_id": "BAC_07",
+      "fill_level": 0,
+      "hours_since_collect": 0,
+      "location": "Manakambahiny"
+    },
+    {
+      "bin_id": "BAC_08",
+      "fill_level": 0,
+      "hours_since_collect": 0,
+      "location": "Ambatonakanga"
+    }
+  ]
+}
