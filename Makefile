@@ -2,8 +2,8 @@
 # Automatise l'installation, les tests, le lancement et le débogage du projet.
 # Usage : make help
 
-PYTHON ?= .venv/bin/python
 VENV   ?= .venv
+PYTHON := $(VENV)/bin/python
 # Port fixé à 5000 : la variable d'environnement PORT est ignorée.
 # Pour changer : make run PORT=5001
 PORT   := 5000
@@ -12,7 +12,7 @@ MAX_STOPS ?= 5
 REQUIREMENTS ?= backend/requirements.txt
 
 .DEFAULT_GOAL := help
-.PHONY: help venv install requirements test test-algo test-backend test-e2e test-notebook \
+.PHONY: help venv activate install requirements test test-algo test-backend test-e2e test-notebook \
         run start debug ngrok mission mission-generate bins clean
 
 help: ## Affiche la liste des commandes disponibles
@@ -20,13 +20,17 @@ help: ## Affiche la liste des commandes disponibles
 	  awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
 
 # --- Installation -----------------------------------------------------------
-venv: $(VENV)/bin/python ## Crée l'environnement virtuel .venv s'il n'existe pas
+venv: ## Crée l'environnement virtuel $(VENV) s'il n'existe pas
+	@if [ ! -x "$(PYTHON)" ]; then \
+	  echo "→ Création de l'environnement virtuel $(VENV)"; \
+	  python3 -m venv $(VENV); \
+	fi
+	@$(PYTHON) -m pip install -q --upgrade pip
 
-$(VENV)/bin/python:
-	python3 -m venv $(VENV)
-	$(PYTHON) -m pip install --upgrade pip
+activate: venv ## Affiche la commande pour activer le venv (source ./activate.sh)
+	@echo "Pour activer le venv dans ce terminal : source ./activate.sh"
 
-install: venv ## Installe les dépendances (venv + requirements.txt)
+install: venv ## Crée le venv si besoin et installe requirements.txt
 	$(PYTHON) -m pip install -r $(REQUIREMENTS)
 	@echo "✓ Dépendances installées dans $(VENV)"
 
