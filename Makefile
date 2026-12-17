@@ -10,10 +10,13 @@ PORT   := 5000
 ROBOT_ID ?= ROBOT_01
 MAX_STOPS ?= 5
 REQUIREMENTS ?= backend/requirements.txt
+FRONTEND_REQUIREMENTS ?= frontend/requirements.txt
+FRONTEND_PORT ?= 8501
+BACKEND_URL ?= http://127.0.0.1:$(PORT)
 
 .DEFAULT_GOAL := help
 .PHONY: help venv activate install requirements test test-algo test-backend test-e2e test-notebook \
-        run start debug ngrok mission mission-generate bins clean
+        run start debug frontend ngrok mission mission-generate bins clean
 
 help: ## Affiche la liste des commandes disponibles
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -30,8 +33,9 @@ venv: ## Crée l'environnement virtuel $(VENV) s'il n'existe pas
 activate: venv ## Affiche la commande pour activer le venv (source ./activate.sh)
 	@echo "Pour activer le venv dans ce terminal : source ./activate.sh"
 
-install: venv ## Crée le venv si besoin et installe requirements.txt
+install: venv ## Crée le venv si besoin et installe les dépendances backend et frontend
 	$(PYTHON) -m pip install -r $(REQUIREMENTS)
+	$(PYTHON) -m pip install -r $(FRONTEND_REQUIREMENTS)
 	@echo "✓ Dépendances installées dans $(VENV)"
 
 requirements: install ## Alias de install
@@ -63,6 +67,11 @@ start: venv ## Démarre le backend sur 5000, vérifie /health et le tunnel ngrok
 debug: venv ## Lance le backend en mode débogage Flask (rechargement auto)
 	cd backend && PORT=$(PORT) FLASK_APP=app.py FLASK_DEBUG=1 \
 	  $(abspath $(PYTHON)) -m flask run --host 127.0.0.1 --port $(PORT) --debug
+
+frontend: venv ## Lance l'interface Streamlit sur http://127.0.0.1:$(FRONTEND_PORT)
+	cd frontend && BACKEND_URL=$(BACKEND_URL) \
+	  $(abspath $(PYTHON)) -m streamlit run app.py \
+	  --server.address 127.0.0.1 --server.port $(FRONTEND_PORT) --server.headless true
 
 ngrok: ## Ouvre le tunnel ngrok vers le port $(PORT)
 	ngrok http $(PORT)

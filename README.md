@@ -52,6 +52,7 @@ Les variables d'environnement déjà définies restent prioritaires.
 make run       # lance le backend sur le port 5000 → http://localhost:5000
 make debug     # lance Flask en mode débogage (rechargement auto) sur 127.0.0.1:5000
 make start     # démarre le backend sur 5000, vérifie /health et le tunnel ngrok
+make frontend  # lance l'interface Streamlit sur http://127.0.0.1:8501
 make ngrok     # ouvre le tunnel ngrok vers le port 5000 (dans un second terminal)
 ```
 
