@@ -1,0 +1,22 @@
+# Environnement virtuel
+.venv/
+venv/
+
+# Caches Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Secrets et configuration locale
+backend/.env
+.env
+
+# Base de données locale des missions
+missions_db.json
+backend/missions_db.json
+
+# Fichiers temporaires
+*.tmp
+*.log
+*.save
+.DS_Store
